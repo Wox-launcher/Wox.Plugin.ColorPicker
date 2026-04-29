@@ -6,8 +6,8 @@ settings:
 
 dependencies:
   '@wox-launcher/wox-plugin':
-    specifier: ^0.0.100
-    version: 0.0.100
+    specifier: ^0.0.124
+    version: 0.0.124
 
 devDependencies:
   '@babel/cli':
@@ -1896,8 +1896,8 @@ packages:
     hasBin: true
     dev: true
 
-  /@wox-launcher/wox-plugin@0.0.100:
-    resolution: {integrity: sha512-xZKoXBSbPEiFPCnYthoEuCHax6F0Wkioz4FcqnAZF2wsgy/s5N9jKdyKAqMHdETGRMBQVSMCWGihUPWL0DuNzw==}
+  /@wox-launcher/wox-plugin@0.0.124:
+    resolution: {integrity: sha512-wMa7dba0UGb4GZvNMk/pZSL2nQlVsEIEJzjzKXQkgScZ5zb8IVizeHIS6JldkFTYcCo80cuaABRa2XHpYt6Fzw==}
     dev: false
 
   /acorn-jsx@5.3.2(acorn@8.15.0):

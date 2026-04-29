@@ -168,17 +168,7 @@ export const plugin: Plugin = {
   },
 
   query: async (ctx: Context, query: Query): Promise<Result[]> => {
-    if (query.Command && query.Command !== "") {
-      if (query.Command !== "pick") {
-        return [
-          {
-            Title: `i18n:unknown_command_prefix${query.Command}`,
-            SubTitle: "i18n:unknown_command_hint",
-            Icon: { ImageType: "relative", ImageData: "images/app.png" }
-          }
-        ]
-      }
-    }
+    await api.Log(ctx, "Info", `query start, query=${query.RawQuery}, command='${query.Command}'`)
 
     if (query.Command === "pick") {
       return [
@@ -289,14 +279,20 @@ export const plugin: Plugin = {
             maxLines: 2
           })
         ],
-        OnSubmit: async (actionContext: FormActionContext) => {
+        OnSubmit: async (first: Context | FormActionContext, second?: FormActionContext) => {
+          const actionCtx = second ? (first as Context) : ctx
+          const actionContext = second ?? (first as FormActionContext)
           const raw = String(actionContext.Values.keyword ?? "").trim()
           const keywords = parseKeywordInput(raw)
-          const current = await getColorKeywords(ctx)
+          // Form actions are submitted after the query result has been rendered, so the callback
+          // must use the fresh action context from Wox. Reusing the query context made Ctrl+Enter
+          // reach this handler without the submitted Values payload and the keyword edit was lost.
+          // The optional second argument keeps this compatible with the current SDK type signature.
+          const current = await getColorKeywords(actionCtx)
           if (keywords.length === 0) delete current[color]
           else current[color] = keywords
-          await saveColorKeywords(ctx, current)
-          await api.RefreshQuery(ctx, { PreserveSelectedIndex: true })
+          await saveColorKeywords(actionCtx, current)
+          await api.RefreshQuery(actionCtx, { PreserveSelectedIndex: true })
         }
       } satisfies FormResultAction
 
