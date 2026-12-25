@@ -167,7 +167,7 @@ export const plugin: Plugin = {
         {
           Title: "i18n:result_pick_title",
           SubTitle: "i18n:result_pick_subtitle",
-          Icon: { ImageType: "relative", ImageData: "images/app.png" },
+          Icon: { ImageType: "relative", ImageData: "images/app.svg" },
           Actions: [
             {
               Type: "execute",
@@ -339,7 +339,7 @@ export const plugin: Plugin = {
         {
           Title: hasAny ? "i18n:empty_no_match" : "i18n:empty_no_colors",
           SubTitle: "i18n:empty_pick_hint",
-          Icon: { ImageType: "relative", ImageData: "images/app.png" },
+          Icon: { ImageType: "relative", ImageData: "images/app.svg" },
           Actions: [
             {
               Type: "execute",
